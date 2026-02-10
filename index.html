@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wasm Math UI</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        input { width: 50px; }
+        .container { background: #f4f4f4; padding: 20px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>C++ Powered Calculator</h2>
+        <input type="number" id="numA" value="0"> + 
+        <input type="number" id="numB" value="0">
+        <button id="calcBtn">Calculate</button>
+        <p>Result: <strong id="result">0</strong></p>
+    </div>
+
+    <script src="math.js"></script>
+    <script>
+        const btn = document.getElementById('calcBtn');
+        const resDisplay = document.getElementById('result');
+
+        // Initialize the Emscripten module
+        Module().then((instance) => {
+            btn.onclick = () => {
+                const valA = parseInt(document.getElementById('numA').value);
+                const valB = parseInt(document.getElementById('numB').value);
+                
+                // Call the C++ function exported via EMSCRIPTEN_KEEPALIVE
+                const sum = instance._add(valA, valB);
+                
+                resDisplay.innerText = sum;
+            };
+        });
+    </script>
+</body>
+</html>
